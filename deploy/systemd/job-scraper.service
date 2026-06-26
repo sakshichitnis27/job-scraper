@@ -1,0 +1,17 @@
+[Unit]
+Description=Daily job scraper
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+# Optional but recommended: uncomment and replace with the Linux user that owns the clone.
+# User=REPLACE_WITH_LINUX_USER
+# Replace this with the absolute path where you cloned the repository.
+WorkingDirectory=/REPLACE_WITH_ABSOLUTE_PROJECT_PATH
+# Replace this with the same absolute project path.
+ExecStart=/REPLACE_WITH_ABSOLUTE_PROJECT_PATH/run.sh
+Environment=TZ=Asia/Kolkata
+TimeoutStartSec=45min
+NoNewPrivileges=true
+PrivateTmp=true
